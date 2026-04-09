@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Script de Atendimento — Ótica</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0fdf4;
+    --surface: #ffffff;
+    --border: #d1fae5;
+    --accent: #059669;
+    --accent2: #10b981;
+    --dark: #064e3b;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --red-bg: #fff1f2;
+    --red-border: #fecdd3;
+    --red-text: #be123c;
+    --yellow-bg: #fffbeb;
+    --yellow-border: #fde68a;
+    --yellow-text: #92400e;
+    --blue-bg: #eff6ff;
+    --blue-border: #bfdbfe;
+    --blue-text: #1e40af;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(24px, 5vw, 36px);
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+
+  header p {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 420px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* AVISO TOPO */
+  .aviso {
+    background: var(--yellow-bg);
+    border: 1px solid var(--yellow-border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    max-width: 640px;
+    margin: 0 auto 28px;
+    font-size: 14px;
+    color: var(--yellow-text);
+    line-height: 1.6;
+  }
+  .aviso strong { font-weight: 700; }
+
+  /* SEÇÃO */
+  .section {
+    max-width: 640px;
+    margin: 0 auto 28px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    padding-left: 4px;
+    border-left: 3px solid var(--accent);
+    padding-left: 10px;
+  }
+
+  /* CARD MENSAGEM */
+  .msg-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 18px 14px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  .msg-card .situacao {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .msg-card .bubble {
+    background: #dcfce7;
+    border-radius: 0 12px 12px 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text);
+    white-space: pre-line;
+    margin-bottom: 10px;
+    border: 1px solid #bbf7d0;
+  }
+
+  .msg-card .bubble.recebida {
+    background: #f3f4f6;
+    border-radius: 12px 12px 12px 0;
+    border-color: #e5e7eb;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 6px;
+  }
+
+  .copy-btn {
+    display: block;
+    width: 100%;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 9px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 8px;
+  }
+  .copy-btn:hover { background: var(--dark); }
+  .copy-btn.copied { background: #065f46; }
+
+  /* ALERTA */
+  .alerta {
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    margin-bottom: 12px;
+  }
+  .alerta.vermelho { background: var(--red-bg); border: 1px solid var(--red-border); color: var(--red-text); }
+  .alerta.azul { background: var(--blue-bg); border: 1px solid var(--blue-border); color: var(--blue-text); }
+  .alerta strong { font-weight: 700; }
+
+  /* ENDEREÇO */
+  .endereco-box {
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 12px;
+  }
+  .endereco-box .label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .endereco-box p {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--dark);
+    line-height: 1.6;
+  }
+  .endereco-box .horario {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .copy-btn-end {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto 32px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .copy-btn-end:hover { background: var(--dark); }
+  .copy-btn-end.copied { background: #065f46; }
+
+  /* REGRAS */
+  .regra {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .regra:last-child { border-bottom: none; }
+  .regra .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--accent2);
+    min-width: 32px;
+  }
+  .regra p { font-size: 14px; line-height: 1.6; color: var(--text); }
+  .regra strong { font-weight: 600; }
+
+  .rules-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    max-width: 640px;
+    margin: 0 auto 12px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">💬 Atendimento · WhatsApp</div>
+  <h1>Script da Ótica</h1>
+  <p>Leia com calma antes de começar. É simples — só siga a ordem e copie as mensagens.</p>
+</header>
+
+<div class="aviso">
+  <strong>⚠️ Leia antes de começar:</strong> Seu único objetivo é fazer a pessoa <strong>marcar uma visita à loja.</strong> Não tente vender pelo WhatsApp. Não explique preço de lente. Só traga a pessoa pra cá.
+</div>
+
+<!-- SITUAÇÃO 1 -->
+<div class="section">
+  <div class="section-title">Situação 1 — Lead respondeu "Não, ainda não resolvi"</div>
+
+  <div class="msg-card">
+    <div class="situacao">✅ Você responde assim:</div>
+    <div class="bubble">Que bom que me respondeu! 😊
+
+Olha, surgiu uma condição aqui na ótica que não existia antes — e acho que vai te interessar bastante.
+
+Mas é muito melhor você ver pessoalmente. Tem como passar aqui essa semana?</div>
+    <button class="copy-btn" onclick="copiar(this, 'Que bom que me respondeu! 😊\n\nOlha, surgiu uma condição aqui na ótica que não existia antes — e acho que vai te interessar bastante.\n\nMas é muito melhor você ver pessoalmente. Tem como passar aqui essa semana?')">📋 Copiar mensagem</button>
+  </div>
+
+  <div class="alerta azul">
+    <strong>Se perguntar "que condição é essa?"</strong><br>
+    Responda: <em>"Uma surpresa boa! 😄 Prefiro te mostrar pessoalmente pra você ver e experimentar. Vale muito a visita, prometo."</em>
+  </div>
+</div>
+
+<!-- SITUAÇÃO 2 -->
+<div class="section">
+  <div class="section-title">Situação 2 — Lead respondeu "Sim, já resolvi"</div>
+
+  <div class="msg-card">
+    <div class="situacao">✅ Você responde assim:</div>
+    <div class="bubble">Ah, que ótimo! Fico feliz 😊
+
+Se um dia precisar de uma segunda armação, manutenção ou lentes novas, pode contar com a gente.
+
+Guardei seu contato aqui! 🙌</div>
+    <button class="copy-btn" onclick="copiar(this, 'Ah, que ótimo! Fico feliz 😊\n\nSe um dia precisar de uma segunda armação, manutenção ou lentes novas, pode contar com a gente.\n\nGuardei seu contato aqui! 🙌')">📋 Copiar mensagem</button>
+  </div>
+
+  <div class="alerta azul"><strong>Não insista.</strong> Encerre com simpatia e passe pro próximo.</div>
+</div>
+
+<!-- SITUAÇÃO 3 -->
+<div class="section">
+  <div class="section-title">Situação 3 — Lead respondeu "Quanto custa?" ou "Qual é a condição?"</div>
+
+  <div class="msg-card">
+    <div class="situacao">✅ Você responde assim:</div>
+    <div class="bubble">Então, é uma condição bem especial que preparamos — mas prefiro te mostrar pessoalmente porque depende do modelo que você vai gostar. 😊
+
+Tem como passar aqui? É rapidinho, prometo que vai valer!</div>
+    <button class="copy-btn" onclick="copiar(this, 'Então, é uma condição bem especial que preparamos — mas prefiro te mostrar pessoalmente porque depende do modelo que você vai gostar. 😊\n\nTem como passar aqui? É rapidinho, prometo que vai valer!')">📋 Copiar mensagem</button>
+  </div>
+
+  <div class="alerta vermelho">
+    <strong>⚠️ Não fale o preço pelo WhatsApp.</strong> Quando a pessoa chega na loja, o vendedor consegue mostrar, encantar e fechar. Pelo WhatsApp é muito mais difícil.
+  </div>
+</div>
+
+<!-- SITUAÇÃO 4 -->
+<div class="section">
+  <div class="section-title">Situação 4 — Lead confirmou que vai visitar</div>
+
+  <div class="msg-card">
+    <div class="situacao">✅ Você responde assim:</div>
+    <div class="bubble">Perfeito! Te espero aqui 😊
+
+Nosso horário é de segunda a sexta das 9h às 19h, e sábado das 9h às 14h.
+
+Estamos na Rua João de Souza, 3 — bem em frente à padaria FestPão, no centro da Vila Isabel. Fácil de achar!
+
+Qualquer dúvida é só me chamar. Até lá! 👋</div>
+    <button class="copy-btn" onclick="copiar(this, 'Perfeito! Te espero aqui 😊\n\nNosso horário é de segunda a sexta das 9h às 19h, e sábado das 9h às 14h.\n\nEstamos na Rua João de Souza, 3 — bem em frente à padaria FestPão, no centro da Vila Isabel. Fácil de achar!\n\nQualquer dúvida é só me chamar. Até lá! 👋')">📋 Copiar mensagem</button>
+  </div>
+</div>
+
+<!-- SITUAÇÃO 5 -->
+<div class="section">
+  <div class="section-title">Situação 5 — Lead sumiu após resposta (48h sem retorno)</div>
+
+  <div class="msg-card">
+    <div class="situacao">✅ Mande essa mensagem uma única vez:</div>
+    <div class="bubble">Oi, [Nome]! Passando rapidinho 😊
+
+Só queria saber se ainda tem interesse em passar aqui. A condição especial ainda está disponível, mas é por tempo limitado.
+
+Qualquer hora que puder, é só me falar! 🙌</div>
+    <button class="copy-btn" onclick="copiar(this, 'Oi, [Nome]! Passando rapidinho 😊\n\nSó queria saber se ainda tem interesse em passar aqui. A condição especial ainda está disponível, mas é por tempo limitado.\n\nQualquer hora que puder, é só me falar! 🙌')">📋 Copiar mensagem</button>
+  </div>
+
+  <div class="alerta vermelho">
+    <strong>⚠️ Mandou e não respondeu?</strong> Não mande mais nada. Passe para o próximo contato.
+  </div>
+</div>
+
+<!-- ENDEREÇO FIXO -->
+<div class="section">
+  <div class="section-title">Endereço e horários — copie quando precisar</div>
+</div>
+
+<div class="endereco-box">
+  <div class="label">📍 Localização</div>
+  <p><strong>Rua João de Souza, 3</strong><br>Em frente à Padaria FestPão<br>Centro da Vila Isabel</p>
+  <div class="horario">
+    🕘 Seg a Sex: 9h às 19h &nbsp;|&nbsp; Sáb: 9h às 14h
+  </div>
+</div>
+<button class="copy-btn-end" onclick="copiarEnd(this)">📋 Copiar endereço e horário</button>
+
+<!-- REGRAS -->
+<div class="section">
+  <div class="section-title">Regras de ouro do atendimento</div>
+  <div class="rules-box">
+    <div class="regra">
+      <div class="num">1</div>
+      <p><strong>Responda rápido.</strong> O lead que recebe resposta em menos de 5 minutos tem 3x mais chance de ir à loja.</p>
+    </div>
+    <div class="regra">
+      <div class="num">2</div>
+      <p><strong>Nunca fale preço pelo WhatsApp.</strong> Deixa isso pro vendedor na loja.</p>
+    </div>
+    <div class="regra">
+      <div class="num">3</div>
+      <p><strong>Seja simpática, não robótica.</strong> Pode adaptar as mensagens com o nome da pessoa.</p>
+    </div>
+    <div class="regra">
+      <div class="num">4</div>
+      <p><strong>Não insista mais de 2 vezes.</strong> Manda, espera 48h, manda mais uma. Se não responder, encerra.</p>
+    </div>
+    <div class="regra">
+      <div class="num">5</div>
+      <p><strong>Anote quem confirmou visita.</strong> Avise o vendedor antes da pessoa chegar.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function copiar(btn, texto) {
+    navigator.clipboard.writeText(texto).then(() => {
+      btn.textContent = '✅ Copiado!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '📋 Copiar mensagem';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  function copiarEnd(btn) {
+    const texto = 'Rua João de Souza, 3 — em frente à Padaria FestPão, no centro da Vila Isabel.\n\nHorário: Seg a Sex das 9h às 19h | Sábado das 9h às 14h';
+    navigator.clipboard.writeText(texto).then(() => {
+      btn.textContent = '✅ Copiado!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '📋 Copiar endereço e horário';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
